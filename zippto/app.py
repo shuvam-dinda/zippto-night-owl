@@ -3,7 +3,7 @@ st.set_page_config(page_title='Zippto Night Owl', layout='wide')
 
 @st.cache_data
 def load():
-    d = pd.read_parquet('data/orders_clean.parquet')
+    d = pd.read_parquet('zippto/data/orders_clean.parquet')
     d['band'] = (d.hr//4*4).map(lambda h: f'{h:02d}-{h+4:02d}')
     d['week'] = d.week.astype(str).str[:10]
     return d
